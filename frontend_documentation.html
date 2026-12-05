@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vastraa — Frontend Documentation (My Business Website Project)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy: #641E2B;
+      --burgundy-dark: #45121B;
+      --gold: #C5A15B;
+      --ivory: #F8F3EB;
+      --charcoal: #292521;
+      --sand: #E9DFD1;
+      --border: #E4D8C7;
+      --success: #1E6B37;
+      --muted: #6B635B;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      color: var(--charcoal);
+      background-color: var(--ivory);
+      padding: 2rem 1rem 4rem;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .action-bar {
+      max-width: 980px;
+      margin: 0 auto 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      background: var(--burgundy-dark);
+      color: #fff;
+      padding: 0.85rem 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(41, 37, 33, 0.14);
+    }
+
+    .action-bar__hint {
+      font-size: 0.85rem;
+      color: #F4ECE1;
+    }
+
+    .pdf-btn {
+      background: var(--gold);
+      color: var(--charcoal);
+      border: none;
+      padding: 0.65rem 1.35rem;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.15s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .pdf-btn:hover {
+      background: #DFC48A;
+      transform: translateY(-1px);
+    }
+
+    .doc-container {
+      max-width: 980px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      padding: 3.5rem 4rem;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(41, 37, 33, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    @page {
+      size: A4;
+      margin: 14mm 15mm;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .doc-container {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        max-width: 100%;
+      }
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      tr, .callout, .card, .shot-card, pre {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .doc-container {
+        padding: 2rem 1.25rem;
+      }
+      .action-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      h1 {
+        font-size: 2.15rem;
+      }
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: var(--burgundy);
+      color: #fff;
+      padding: 0.35rem 0.9rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2.9rem;
+      color: var(--burgundy);
+      line-height: 1.15;
+      margin-bottom: 0.45rem;
+    }
+
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 1.35rem;
+    }
+
+    h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.85rem;
+      color: var(--burgundy);
+      margin-top: 2.35rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: var(--burgundy-dark);
+      margin-top: 1.45rem;
+      margin-bottom: 0.55rem;
+    }
+
+    p, li {
+      font-size: 0.96rem;
+      color: #3D3731;
+      margin-bottom: 0.7rem;
+    }
+
+    ul, ol {
+      padding-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+    }
+
+    code, pre {
+      font-family: "JetBrains Mono", Consolas, monospace;
+    }
+
+    pre {
+      background: #24201D;
+      color: #F8F3EB;
+      padding: 1.1rem 1.25rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 0.83rem;
+      margin: 0.85rem 0 1.2rem;
+      line-height: 1.55;
+    }
+
+    code {
+      background: rgba(197, 161, 91, 0.16);
+      color: var(--burgundy-dark);
+      padding: 0.12rem 0.35rem;
+      border-radius: 3px;
+      font-size: 0.86em;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.15rem 0 1.5rem;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--burgundy);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td {
+      background: #FDFBF8;
+    }
+
+    .callout {
+      background: #FDF9F2;
+      border-left: 4px solid var(--gold);
+      padding: 1.1rem 1.25rem;
+      border-radius: 0 6px 6px 0;
+      margin: 1.2rem 0;
+    }
+
+    .callout--success {
+      background: #F0F9F2;
+      border-left-color: var(--success);
+    }
+
+    .challenge-card {
+      background: #FCF9F4;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--burgundy);
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .challenge-card h3 {
+      margin-top: 0;
+      margin-bottom: 0.4rem;
+    }
+
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .shot-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #FDFBF8;
+    }
+
+    .shot-card__media {
+      background: #EFE7DC;
+      padding: 0.65rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      max-height: 360px;
+      overflow: hidden;
+    }
+
+    .shot-card__media img {
+      max-width: 100%;
+      max-height: 340px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 3px 10px rgba(41, 37, 33, 0.12);
+    }
+
+    .shot-card__caption {
+      padding: 0.75rem 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--charcoal);
+    }
+
+    .shot-card__caption strong {
+      color: var(--burgundy);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.4rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .meta-row span strong {
+      color: var(--charcoal);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="action-bar no-print">
+    <div class="action-bar__hint">
+      <strong>Tip:</strong> Click <strong>Save as PDF</strong> and choose <em>"Save as PDF"</em> as the print destination to export this document cleanly.
+    </div>
+    <button type="button" class="pdf-btn" onclick="window.print()" aria-label="Save frontend documentation as PDF">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      Save as PDF
+    </button>
+  </div>
+
+  <main class="doc-container">
+    <span class="header-badge">My Business Website Project — Frontend Documentation</span>
+    <h1>Vastraa</h1>
+    <div class="subtitle">
+      Frontend Storefront Documentation • <strong>Vastraa — Luxury Indian Ethnic Wear</strong>
+    </div>
+
+    <div class="meta-row">
+      <span><strong>Pages:</strong> 20 HTML5 Pages</span>
+      <span><strong>Styling:</strong> Dart Sass 7-1 Architecture &amp; CSS3</span>
+      <span><strong>Scripting:</strong> Vanilla JavaScript ES Modules</span>
+      <span><strong>Palette:</strong> Imperial Burgundy, Warm Ivory &amp; Zari Gold</span>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- ABOUT THIS PROJECT                                               -->
+    <!-- ================================================================ -->
+    <h2>About This Project</h2>
+    <p>
+      This is a website I built for <strong>Vastraa — Luxury Indian Ethnic Wear</strong>, a heritage Indian bridal, festive, and couture storefront located inside <code>frontend/</code>. It includes <strong>20 HTML pages</strong> and features a complete e-commerce shopping and atelier management experience engineered with semantic HTML5, responsive CSS Grid &amp; Flexbox, modular 7-1 SCSS stylesheets, and framework-free Vanilla JavaScript ES Modules integrated with REST APIs and resilient local fallbacks.
+    </p>
+
+    <h3>Pages &amp; Main Features</h3>
+    <ul>
+      <li><strong>20 Integrated Storefront &amp; Utility Pages:</strong> <code>index.html</code> (Homepage), <code>shop.html</code> (Catalogue), <code>product.html</code> (Product Detail), <code>cart.html</code> (Shopping Bag), <code>checkout.html</code> (Checkout &amp; Payment Simulation), <code>account.html</code> (Sign In, Profile &amp; Order History), <code>order-confirmation.html</code> (Receipt &amp; Transaction Ref), <code>track-order.html</code> (5-Stage Courier Tracker), <code>wishlist.html</code>, <code>search.html</code>, <code>admin.html</code> (Atelier Executive Suite), <code>about.html</code>, <code>services.html</code>, <code>contact.html</code>, <code>faq.html</code>, <code>shipping-policy.html</code>, <code>returns-policy.html</code>, <code>privacy-policy.html</code>, <code>terms.html</code>, and <code>404.html</code>.</li>
+      <li><strong>Dynamic Catalogue, Search &amp; Filtering:</strong> Multi-facet filtering by category (Women, Men, Kids), subcategory, occasion, size, stock status, and price range, plus search and sorting via <code>js/modules/product-data.js</code> and <code>js/modules/filters.js</code>.</li>
+      <li><strong>Slide-Out Bag Drawer &amp; Integer-Paise Pricing:</strong> Exact integer-paise arithmetic (<code>1 INR = 100 paise</code>), live quantity steppers, promo vouchers (<code>VASTRAA10</code> for 10% off, <code>FESTIVE500</code> for ₹500 off), free delivery above ₹2,999, guest bag persistence in <code>localStorage</code>, and automatic account bag merge on login.</li>
+      <li><strong>Checkout Validation &amp; 5-Stage Tracking:</strong> Real-time validation for emails, 10-digit Indian phone numbers (<code>+91</code>), and 6-digit Indian PIN codes, plus payment simulation and milestone courier tracking.</li>
+      <li><strong>Atelier Executive Suite (<code>admin.html</code>):</strong> Authenticated administrator console with live KPIs, inline stock editing, local PC image upload in add/edit product modals, order status updates, patron directory, and printable GST tax invoices.</li>
+    </ul>
+
+    <!-- ================================================================ -->
+    <!-- WHAT I LEARNED                                                   -->
+    <!-- ================================================================ -->
+    <h2>What I Learned</h2>
+    <ol>
+      <li>
+        <strong>HTML5 Structure:</strong> I learned how to use semantic tags properly — structuring every page with <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>, and native <code>&lt;dialog&gt;</code> elements for clean document outlines and SEO semantics.
+      </li>
+      <li>
+        <strong>CSS Layouts:</strong> I mastered CSS Grid and Flexbox for different layouts — applying 2D CSS Grid (<code>css/layout.css</code>, <code>css/responsive.css</code>) for responsive product matrices and split editorial/checkout sections, and 1D Flexbox for navigation headers, filter chips, badge clusters, and quantity controls.
+      </li>
+      <li>
+        <strong>SASS Organization:</strong> I learned to organize CSS with variables and mixins using the 7-1 SASS pattern in <code>frontend/scss/</code> (<code>abstracts/</code>, <code>base/</code>, <code>components/</code>, <code>layout/</code>, <code>pages/</code>, <code>main.scss</code>), centralizing brand tokens (<code>$color-burgundy: #641E2B</code>, <code>$color-ivory: #F8F3EB</code>, <code>$color-gold: #C5A15B</code>), spacing scales, and responsive mixins.
+      </li>
+      <li>
+        <strong>JavaScript:</strong> I added interactive features using modular ES Modules (<code>js/main.js</code>, <code>js/modules/cart.js</code>, <code>js/modules/wishlist.js</code>, <code>js/modules/accessibility.js</code>, <code>js/modules/validation.js</code>, <code>js/admin-dashboard.js</code>, and <code>js/api/*.js</code>), including mobile drawer navigation, search overlays, interactive multi-image product galleries, accordions, slide-out bag updates via <code>CustomEvent</code>s, toast alerts, and REST API state synchronization.
+      </li>
+      <li>
+        <strong>Accessibility:</strong> I made sure the website works for everyone by adding skip links, high-contrast typography on warm ivory surfaces, descriptive <code>alt</code> attributes, <code>:focus-visible</code> keyboard outlines, ARIA live regions and modal focus trapping via <code>DialogController</code>, native keyboard-accessible controls, and <code>prefers-reduced-motion</code> support.
+      </li>
+    </ol>
+
+    <!-- ================================================================ -->
+    <!-- CHALLENGES & SOLUTIONS                                           -->
+    <!-- ================================================================ -->
+    <h2>Challenges &amp; Solutions</h2>
+
+    <div class="challenge-card">
+      <h3>Challenge 1: Making the layout responsive</h3>
+      <p>
+        Complex multi-column product grids, sticky shopping bag summaries, and editorial splits risked horizontal overflow or cramped cards across desktop (1440px), tablet, and compact mobile (375px) viewports.
+      </p>
+      <p>
+        <em>Solution:</em> Used CSS Grid with responsive track sizing and mobile-first media queries across <code>css/layout.css</code> and <code>css/responsive.css</code> (plus 7-1 SCSS partials), collapsing multi-column layouts into single-column stacks on small screens and toggling a dedicated mobile drawer menu cleanly.
+      </p>
+    </div>
+
+    <div class="challenge-card">
+      <h3>Challenge 2: Synchronizing interactive state, preventing PDP accordion zoom shifts, and stabilizing Admin image uploads</h3>
+      <p>
+        Managing exact INR prices without floating-point rounding drift, keeping product detail image proportions stable when toggling accordion tabs, and uploading product photos inside the Admin Edit modal without dismissing the dialog created subtle UX edge cases.
+      </p>
+      <p>
+        <em>Solution:</em> Represented all prices in integer paise inside <code>cart.js</code> and <code>product-data.js</code> with event-driven updates (<code>vastraa:cart-updated</code>, <code>vastraa:catalogue-updated</code>); locked gallery image container constraints on <code>product.html</code> during accordion expand/collapse; and refactored the native <code>&lt;dialog&gt;</code> &amp; file-upload triggers in <code>admin.html</code> / <code>js/admin-dashboard.js</code> so selecting local images updates the product preview reliably without closing the edit modal.
+      </p>
+    </div>
+
+    <div class="callout callout--success">
+      <strong>Verified Test Pass Rate:</strong> All <strong>24 of 24</strong> automated frontend unit tests in <code>frontend/tests/*.test.js</code> pass (<code>npm test</code>), covering integer-paise cart calculations, vouchers, filtering, sorting, storage error boundaries, and validation rules.
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- HOW TO VIEW THIS WEBSITE                                         -->
+    <!-- ================================================================ -->
+    <h2>How to View This Website</h2>
+    <ol>
+      <li><strong>Download the project files</strong> (the <code>vastraa/</code> folder).</li>
+      <li>
+        <strong>Open <code>frontend/index.html</code> in your browser</strong> for standalone browsing, or run the local development server for full API integration and routing:
+        <pre><code># Terminal 1 — Start Express + MongoDB Atlas API (Port 5000)
+cd backend
+npm install
+npm run dev
+
+# Terminal 2 — Start Frontend Storefront Server + /api Proxy (Port 3000)
+cd frontend
+npm install
+npm run dev</code></pre>
+        Then open <code>http://localhost:3000</code> in your browser. To recompile SCSS styles after edits, run <code>npm run build:css</code> inside <code>frontend/</code>.
+      </li>
+      <li><strong>Or visit live URL if deployed:</strong> Currently configured for local development at <code>http://localhost:3000</code> (proxying <code>/api/*</code> to the Express backend at <code>http://localhost:5000</code>; not yet hosted on a public cloud URL).</li>
+    </ol>
+
+    <!-- ================================================================ -->
+    <!-- SCREENSHOTS                                                      -->
+    <!-- ================================================================ -->
+    <h2>Screenshots</h2>
+    <p>Captured desktop and mobile screenshots of the live Vastraa storefront from <code>frontend/screenshots/</code>:</p>
+
+    <div class="shots-grid">
+      <figure class="shot-card">
+        <div class="shot-card__media">
+          <img src="frontend/screenshots/homepage-desktop.png" alt="Vastraa Homepage Desktop View">
+        </div>
+        <figcaption class="shot-card__caption">
+          <strong>Homepage — Desktop View</strong>
+          Hero editorial banner, curated collections, and sticky navigation header.
+        </figcaption>
+      </figure>
+
+      <figure class="shot-card">
+        <div class="shot-card__media">
+          <img src="frontend/screenshots/homepage-mobile.png" alt="Vastraa Homepage Mobile View">
+        </div>
+        <figcaption class="shot-card__caption">
+          <strong>Homepage — Mobile View</strong>
+          Responsive mobile stack with zero horizontal overflow.
+        </figcaption>
+      </figure>
+
+      <figure class="shot-card">
+        <div class="shot-card__media">
+          <img src="frontend/screenshots/shop-catalogue.png" alt="Vastraa Shop Catalogue Desktop View">
+        </div>
+        <figcaption class="shot-card__caption">
+          <strong>Shop Catalogue — Desktop View</strong>
+          CSS Grid product matrix with category, price, occasion filters &amp; sorting.
+        </figcaption>
+      </figure>
+
+      <figure class="shot-card">
+        <div class="shot-card__media">
+          <img src="frontend/screenshots/product-detail.png" alt="Vastraa Product Detail Page">
+        </div>
+        <figcaption class="shot-card__caption">
+          <strong>Product Detail Page — Desktop View</strong>
+          Multi-image gallery, size/color selectors, and stable fabric/delivery accordions.
+        </figcaption>
+      </figure>
+
+      <figure class="shot-card">
+        <div class="shot-card__media">
+          <img src="frontend/screenshots/cart-with-items-desktop.png" alt="Vastraa Shopping Cart Desktop View">
+        </div>
+        <figcaption class="shot-card__caption">
+          <strong>Shopping Bag — Desktop View</strong>
+          Live quantity steppers, promo voucher support (<code>VASTRAA10</code>), and order summary.
+        </figcaption>
+      </figure>
+
+      <figure class="shot-card">
+        <div class="shot-card__media">
+          <img src="frontend/screenshots/cart-with-items-mobile.png" alt="Vastraa Shopping Cart Mobile View">
+        </div>
+        <figcaption class="shot-card__caption">
+          <strong>Shopping Bag — Mobile View</strong>
+          Responsive cart item layout and sticky checkout summary on mobile.
+        </figcaption>
+      </figure>
+
+      <figure class="shot-card">
+        <div class="shot-card__media">
+          <img src="frontend/screenshots/admin-console-desktop.png" alt="Vastraa Admin Dashboard Desktop View">
+        </div>
+        <figcaption class="shot-card__caption">
+          <strong>Atelier Admin Suite — Desktop View</strong>
+          Inventory management, stock controls, order management, and patron analytics.
+        </figcaption>
+      </figure>
+
+      <figure class="shot-card">
+        <div class="shot-card__media">
+          <img src="frontend/screenshots/admin-console-mobile.png" alt="Vastraa Admin Dashboard Mobile View">
+        </div>
+        <figcaption class="shot-card__caption">
+          <strong>Atelier Admin Suite — Mobile View</strong>
+          Responsive admin dashboard cards and inventory controls on mobile screens.
+        </figcaption>
+      </figure>
+    </div>
+
+  </main>
+
+</body>
+</html>

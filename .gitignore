@@ -1,0 +1,16 @@
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+backend/.mongodb-data/
+.DS_Store
+Thumbs.db
+*.log
+.env
+**/.env
+.env.local
+dist/
+coverage/
+.chrome-temp/
+.chrome-audit-temp/
+.edge-temp/
+screenshots/walkthrough/

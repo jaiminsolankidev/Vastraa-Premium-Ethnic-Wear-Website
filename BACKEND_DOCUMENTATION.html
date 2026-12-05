@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vastraa — E-commerce Backend API Documentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy: #641E2B;
+      --burgundy-dark: #45121B;
+      --gold: #C5A15B;
+      --ivory: #F8F3EB;
+      --charcoal: #292521;
+      --sand: #E9DFD1;
+      --border: #E4D8C7;
+      --success: #1E6B37;
+      --muted: #6B635B;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      color: var(--charcoal);
+      background-color: var(--ivory);
+      padding: 2rem 1rem 4rem;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .action-bar {
+      max-width: 980px;
+      margin: 0 auto 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      background: var(--burgundy-dark);
+      color: #fff;
+      padding: 0.85rem 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(41, 37, 33, 0.14);
+    }
+
+    .action-bar__hint {
+      font-size: 0.85rem;
+      color: #F4ECE1;
+    }
+
+    .pdf-btn {
+      background: var(--gold);
+      color: var(--charcoal);
+      border: none;
+      padding: 0.65rem 1.35rem;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.15s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .pdf-btn:hover {
+      background: #DFC48A;
+      transform: translateY(-1px);
+    }
+
+    .doc-container {
+      max-width: 980px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      padding: 3.5rem 4rem;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(41, 37, 33, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    @page {
+      size: A4;
+      margin: 14mm 15mm;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .doc-container {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        max-width: 100%;
+      }
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      tr, .callout, .card, pre {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .page-break {
+        break-before: page;
+        page-break-before: always;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .doc-container {
+        padding: 2rem 1.25rem;
+      }
+      .action-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      h1 {
+        font-size: 2.1rem;
+      }
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: var(--burgundy);
+      color: #fff;
+      padding: 0.35rem 0.9rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2.85rem;
+      color: var(--burgundy);
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 1.35rem;
+    }
+
+    h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.85rem;
+      color: var(--burgundy);
+      margin-top: 2.35rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: var(--burgundy-dark);
+      margin-top: 1.45rem;
+      margin-bottom: 0.55rem;
+    }
+
+    p, li {
+      font-size: 0.96rem;
+      color: #3D3731;
+      margin-bottom: 0.7rem;
+    }
+
+    ul, ol {
+      padding-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    .card {
+      background: #FCF9F4;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 6px;
+      padding: 1rem 1.15rem;
+    }
+
+    .card strong {
+      color: var(--burgundy);
+      display: block;
+      margin-bottom: 0.25rem;
+      font-size: 0.98rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.15rem 0 1.5rem;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--burgundy);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td {
+      background: #FDFBF8;
+    }
+
+    code, pre {
+      font-family: "JetBrains Mono", Consolas, monospace;
+    }
+
+    pre {
+      background: #24201D;
+      color: #F8F3EB;
+      padding: 1.15rem 1.25rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 0.83rem;
+      margin: 0.9rem 0 1.2rem;
+      line-height: 1.55;
+    }
+
+    code {
+      background: rgba(197, 161, 91, 0.16);
+      color: var(--burgundy-dark);
+      padding: 0.12rem 0.35rem;
+      border-radius: 3px;
+      font-size: 0.86em;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    .method {
+      display: inline-block;
+      min-width: 60px;
+      text-align: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.18rem 0.45rem;
+      border-radius: 4px;
+      color: #fff;
+    }
+
+    .method--get { background: #1E6B37; }
+    .method--post { background: #1D4ED8; }
+    .method--put { background: #B45309; }
+    .method--delete { background: #991B1B; }
+
+    .callout {
+      background: #FDF9F2;
+      border-left: 4px solid var(--gold);
+      padding: 1.1rem 1.25rem;
+      border-radius: 0 6px 6px 0;
+      margin: 1.2rem 0;
+    }
+
+    .callout--success {
+      background: #F0F9F2;
+      border-left-color: var(--success);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .meta-row span strong {
+      color: var(--charcoal);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="action-bar no-print">
+    <div class="action-bar__hint">
+      <strong>Tip:</strong> Click <strong>Save as PDF</strong> and choose <em>"Save as PDF"</em> as the print destination to export this report cleanly.
+    </div>
+    <button type="button" class="pdf-btn" onclick="window.print()" aria-label="Save documentation as PDF">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      Save as PDF
+    </button>
+  </div>
+
+  <main class="doc-container">
+    <span class="header-badge">Month 3: Complete E-commerce Backend &amp; APIs</span>
+    <h1>E-commerce Backend API</h1>
+    <div class="subtitle">
+      Complete Technical Backend Documentation for <strong>Vastraa — Luxury Indian Ethnic Wear</strong>
+    </div>
+
+    <div class="meta-row">
+      <span><strong>Runtime:</strong> Node.js (CommonJS) &amp; Express.js</span>
+      <span><strong>Database:</strong> MongoDB Atlas &amp; Mongoose ODM</span>
+      <span><strong>Auth:</strong> JWT &amp; bcryptjs RBAC</span>
+      <span><strong>Docs:</strong> Swagger OpenAPI 3.0.3 (<code>/api-docs</code>)</span>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- PROJECT OVERVIEW                                                 -->
+    <!-- ================================================================ -->
+    <h2>Project Overview</h2>
+    <p>
+      I built a complete backend for an e-commerce store (<strong>Vastraa — Luxury Indian Ethnic Wear</strong>) using Node.js, Express.js, and MongoDB Atlas, cleanly separated from the storefront inside the <code>backend/</code> directory and connected to the preserved frontend via RESTful Fetch API calls.
+    </p>
+    <p>The backend provides the following core capabilities:</p>
+    <ul>
+      <li><strong>User registration and authentication:</strong> Secure registration, sign-in, JWT Bearer token issuance, bcrypt password hashing, profile management, password updates, and role-based access control (<code>customer</code> vs. <code>admin</code>).</li>
+      <li><strong>Product catalog management:</strong> Full MongoDB-backed catalog CRUD for the 17-item luxury ethnic wear collection, multi-facet filtering, keyword search, sorting, pagination, and real-time stock/availability synchronization.</li>
+      <li><strong>Shopping cart functionality:</strong> Persistent user-scoped MongoDB shopping bags with integer-paise subtotal calculation, promo voucher support (<code>VASTRAA10</code>, <code>FESTIVE500</code>), free-shipping thresholds, and automatic guest-bag merging upon sign-in.</li>
+      <li><strong>Order processing system:</strong> Transactional checkout with Indian PIN code validation, atomic conditional stock decrements to prevent overselling, unique order ID generation (<code>VAS-YYYY-XXXXXX</code>), order history, cancellation with automatic stock restoration, 5-stage tracking, and simulated payment processing.</li>
+      <li><strong>Secure API endpoints:</strong> Layered API defense using Helmet HTTP headers, CORS allowlisting, Express rate limiting, MongoDB operator sanitization, and strict <code>express-validator</code> request schemas.</li>
+    </ul>
+
+    <div class="grid-2">
+      <div class="card">
+        <strong>Architecture Pattern</strong>
+        Layered MVC + Services architecture (<code>routes/</code> &rarr; <code>validators/</code> &rarr; <code>controllers/</code> &rarr; <code>services/</code> &rarr; <code>models/</code>) with centralized <code>ApiError</code> and <code>errorMiddleware.js</code>.
+      </div>
+      <div class="card">
+        <strong>Integer-Paise Financial Precision</strong>
+        All prices, discounts, shipping charges (₹2,999 free threshold / ₹199 standard / ₹350 expedited), and 12% inclusive GST are computed server-side in integer paise (<code>1 INR = 100 paise</code>).
+      </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- TECHNOLOGY STACK & DATABASE MODELS                               -->
+    <!-- ================================================================ -->
+    <h2>Technology Stack &amp; Database Models</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Layer / Model</th>
+          <th>Package / Collection</th>
+          <th>Purpose &amp; Key Implementation Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>API Framework</strong></td>
+          <td><code>express</code> (v4.21.2)</td>
+          <td>REST routing, JSON body parsing, centralized error handling, and middleware pipeline in <code>src/app.js</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Database &amp; ODM</strong></td>
+          <td><code>mongoose</code> (v8.9.5)</td>
+          <td>Connects to MongoDB Atlas via <code>src/config/db.js</code> with strict query mode and indexed schemas.</td>
+        </tr>
+        <tr>
+          <td><strong>User Model</strong></td>
+          <td><code>src/models/User.js</code></td>
+          <td>Customer &amp; Admin accounts, embedded Indian delivery address, pre-save <code>bcryptjs</code> hashing, and password redaction in JSON output.</td>
+        </tr>
+        <tr>
+          <td><strong>Product Model</strong></td>
+          <td><code>src/models/Product.js</code></td>
+          <td>Stores SKU, slug, category (<code>women</code>/<code>men</code>/<code>kids</code>), subcategory, integer <code>pricePaise</code>, stock quantity, and auto-synced availability states.</td>
+        </tr>
+        <tr>
+          <td><strong>Cart Model</strong></td>
+          <td><code>src/models/Cart.js</code></td>
+          <td>User-unique bag storing product references, chosen size/color, quantities, and active promo codes.</td>
+        </tr>
+        <tr>
+          <td><strong>Order Model</strong></td>
+          <td><code>src/models/Order.js</code></td>
+          <td>Snapshots items &amp; monetary summary, validates 6-digit Indian PIN codes (<code>/^[1-9][0-9]{5}$/</code>), and maintains a 5-stage milestone timeline.</td>
+        </tr>
+        <tr>
+          <td><strong>Payment Model</strong></td>
+          <td><code>src/models/Payment.js</code></td>
+          <td>Records simulated payment attempts (<code>cod</code>, <code>upi</code>, <code>card</code>, <code>netbanking</code>), status, and unique <code>TXN-...</code> transaction references.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ================================================================ -->
+    <!-- API ENDPOINTS                                                    -->
+    <!-- ================================================================ -->
+    <h2>API Endpoints</h2>
+    <p>
+      All REST endpoints are mounted under <code>/api</code> on the backend server (default <code>http://localhost:5000</code>). Protected endpoints require an <code>Authorization: Bearer &lt;JWT&gt;</code> header, and Admin endpoints additionally require <code>role: "admin"</code>.
+    </p>
+
+    <h3>Authentication (<code>/api/auth</code>)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>Endpoint</th>
+          <th>Access</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="method method--post">POST</span></td>
+          <td><code>/api/auth/register</code></td>
+          <td>Public (Auth Rate Limited)</td>
+          <td>Register a new customer account (hashes password with bcryptjs &amp; returns JWT token).</td>
+        </tr>
+        <tr>
+          <td><span class="method method--post">POST</span></td>
+          <td><code>/api/auth/login</code></td>
+          <td>Public (Auth Rate Limited)</td>
+          <td>Authenticate user credentials and generate a signed JWT token.</td>
+        </tr>
+        <tr>
+          <td><span class="method method--get">GET</span></td>
+          <td><code>/api/auth/me</code></td>
+          <td>Protected (JWT)</td>
+          <td>Retrieve the signed-in user's profile and saved delivery address.</td>
+        </tr>
+        <tr>
+          <td><span class="method method--put">PUT</span></td>
+          <td><code>/api/auth/profile</code></td>
+          <td>Protected (JWT)</td>
+          <td>Update user name, 10-digit Indian phone number, and delivery address/PIN code.</td>
+        </tr>
+        <tr>
+          <td><span class="method method--put">PUT</span></td>
+          <td><code>/api/auth/change-password</code></td>
+          <td>Protected (JWT)</td>
+          <td>Verify current password, hash new password, and issue a fresh JWT token.</td>
+        </tr>
+        <tr>
+          <td><span class="method method--post">POST</span></td>
+          <td><code>/api/auth/logout</code></td>
+          <td>Public / Client Session</td>
+          <td>Acknowledges sign-out so the client clears stored JWT session state.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Products (<code>/api/products</code>)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>Endpoint</th>
+          <th>Access</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="method method--get">GET</span></td>
+          <td><code>/api/products</code></td>
+          <td>Public</td>
+          <td>Get all products with search (<code>q</code>/<code>search</code>), filters (<code>category</code>, <code>subcategory</code>, <code>occasion</code>, <code>size</code>, <code>minPricePaise</code>, <code>maxPricePaise</code>, <code>inStockOnly</code>), sorting (<code>featured</code>, <code>price_asc</code>, <code>price_desc</code>, <code>newest</code>), and pagination.</td>
+        </tr>
+        <tr>
+          <td><span class="method method--get">GET</span></td>
+          <td><code>/api/products/categories</code></td>
+          <td>Public</td>
+          <td>Retrieve distinct active categories, subcategories, and occasions.</td>
+        </tr>
+        <tr>
+          <td><span class="method method--get">GET</span></td>
+          <td><code>/api/products/:id</code></td>
+          <td>Public</td>
+          <td>Get a single product by MongoDB <code>_id</code>, <code>sku</code>, or URL <code>slug</code>.</td>
+        </tr>
+        <tr>
+          <td><span class="method method--post">POST</span></td>
+          <td><code>/api/products</code></td>
+          <td>Admin Only</td>
+          <td>Create a new product in the catalog with validated price in paise and stock quantity.</td>
+        </tr>
+        <tr>
+          <td><span class="method method--put">PUT</span></td>
+          <td><code>/api/products/:id</code></td>
+          <td>Admin Only</td>
+          <td>Update product metadata, pricing, gallery images, or stock quantity.</td>
+        </tr>
+        <tr>
+          <td><span class="method method--delete">DELETE</span></td>
+          <td><code>/api/products/:id</code></td>
+          <td>Admin Only</td>
+          <td>Archive/delete a product from the catalog.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Shopping Cart (<code>/api/cart</code>)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>Endpoint</th>
+          <th>Access</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="method method--get">GET</span></td>
+          <td><code>/api/cart</code></td>
+          <td>Protected (JWT)</td>
+          <td>Get the authenticated user's persisted cart and server-calculated integer-paise summary.</td>
+        </tr>
+        <tr>
+          <td><span class="method method--post">POST</span></td>
+          <td><code>/api/cart</code></td>
+          <td>Protected (JWT)</td>
+          <td>Add an item (with size, color, quantity) after checking available stock.</td>
+        </tr>
+        <tr>
+          <td><span class="method method--put">PUT</span></td>
+          <td><code>/api/cart/:itemId</code></td>
+          <td>Protected (JWT)</td>
+          <td>Update the quantity of a cart line item against stock limits.</td>
+        </tr>
+        <tr>
+          <td><span class="method method--delete">DELETE</span></td>
+          <td><code>/api/cart/:itemId</code></td>
+          <td>Protected (JWT)</td>
+          <td>Remove a specific item from the user's cart.</td>
+        </tr>
+        <tr>
+          <td><span class="method method--delete">DELETE</span></td>
+          <td><code>/api/cart</code></td>
+          <td>Protected (JWT)</td>
+          <td>Clear all items and promo state from the cart.</td>
+        </tr>
+        <tr>
+          <td><span class="method method--post">POST</span></td>
+          <td><code>/api/cart/promo</code></td>
+          <td>Protected (JWT)</td>
+          <td>Apply or clear promotional vouchers (<code>VASTRAA10</code> for 10% off, <code>FESTIVE500</code> for ₹500 off).</td>
+        </tr>
+        <tr>
+          <td><span class="method method--post">POST</span></td>
+          <td><code>/api/cart/merge</code></td>
+          <td>Protected (JWT)</td>
+          <td>Safely merge guest <code>localStorage</code> cart items and promo code into the user's MongoDB cart after login.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Orders &amp; Payments (<code>/api/orders</code> &amp; <code>/api/payments</code>)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>Endpoint</th>
+          <th>Access</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="method method--post">POST</span></td>
+          <td><code>/api/orders/checkout</code></td>
+          <td>Protected (JWT)</td>
+          <td>Create a new order from the active bag/items with PIN validation, server-side total recalculation, atomic stock decrement, payment record creation, and cart clearing.</td>
+        </tr>
+        <tr>
+          <td><span class="method method--get">GET</span></td>
+          <td><code>/api/orders</code></td>
+          <td>Protected (JWT)</td>
+          <td>Get the authenticated user's order history sorted newest first.</td>
+        </tr>
+        <tr>
+          <td><span class="method method--get">GET</span></td>
+          <td><code>/api/orders/:id</code></td>
+          <td>Owner / Admin</td>
+          <td>Get full order details by MongoDB ID or <code>VAS-...</code> order number.</td>
+        </tr>
+        <tr>
+          <td><span class="method method--put">PUT</span></td>
+          <td><code>/api/orders/:id/cancel</code></td>
+          <td>Owner / Admin</td>
+          <td>Cancel an unshipped order and automatically restore product inventory.</td>
+        </tr>
+        <tr>
+          <td><span class="method method--get">GET</span></td>
+          <td><code>/api/orders/track/:orderId</code></td>
+          <td>Public (Optional Auth)</td>
+          <td>Fetch live 5-stage courier milestone tracking for an order ID.</td>
+        </tr>
+        <tr>
+          <td><span class="method method--post">POST</span></td>
+          <td><code>/api/payments/simulate</code></td>
+          <td>Protected (JWT)</td>
+          <td>Simulate payment outcome (<code>success</code> / <code>failure</code>) for <code>cod</code>, <code>upi</code>, <code>card</code>, or <code>netbanking</code> without collecting real financial credentials.</td>
+        </tr>
+        <tr>
+          <td><span class="method method--get">GET</span></td>
+          <td><code>/api/payments/:id</code></td>
+          <td>Owner / Admin</td>
+          <td>Inspect a payment record and gateway simulation payload by ID or transaction ref.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Admin Management &amp; Documentation Endpoints</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>Endpoint</th>
+          <th>Access</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="method method--get">GET</span></td>
+          <td><code>/api/admin/dashboard</code></td>
+          <td>Admin Only</td>
+          <td>Live executive KPIs: total products, customers, orders, revenue, stock valuation, recent orders, and low-stock alerts.</td>
+        </tr>
+        <tr>
+          <td><span class="method method--get">GET</span></td>
+          <td><code>/api/admin/users</code></td>
+          <td>Admin Only</td>
+          <td>Customer directory aggregated with order counts and total spend.</td>
+        </tr>
+        <tr>
+          <td><span class="method method--get">GET</span> / <span class="method method--post">POST</span></td>
+          <td><code>/api/admin/products/low-stock</code> &amp; <code>/restock-low</code></td>
+          <td>Admin Only</td>
+          <td>List low-stock SKUs and bulk-restock items below threshold.</td>
+        </tr>
+        <tr>
+          <td><span class="method method--get">GET</span> / <span class="method method--put">PUT</span></td>
+          <td><code>/api/orders/admin/all</code> &amp; <code>/admin/:id/status</code></td>
+          <td>Admin Only</td>
+          <td>List/filter all store orders and advance courier fulfillment statuses.</td>
+        </tr>
+        <tr>
+          <td><span class="method method--get">GET</span></td>
+          <td><code>/api/health</code>, <code>/api-docs</code>, <code>/api-docs.json</code></td>
+          <td>Public</td>
+          <td>Health probe, interactive Swagger UI documentation, and OpenAPI 3.0.3 JSON spec.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ================================================================ -->
+    <!-- WHAT I LEARNED                                                   -->
+    <!-- ================================================================ -->
+    <h2>What I Learned</h2>
+    <ol>
+      <li>
+        <strong>Node.js &amp; Express — Building server-side applications:</strong>
+        Learned how to structure a maintainable Express server cleanly separated into configuration, Mongoose models, controllers, business services, validation schemas, middleware, and automated integration tests using CommonJS modules.
+      </li>
+      <li>
+        <strong>REST API Design — Creating clean, predictable APIs:</strong>
+        Designed resource-oriented REST endpoints with consistent JSON envelopes (<code>{ success, message, ... }</code>), proper HTTP status codes (<code>200</code>, <code>201</code>, <code>400</code>, <code>401</code>, <code>402</code>, <code>403</code>, <code>404</code>, <code>409</code>, <code>429</code>), pagination metadata, and interactive OpenAPI / Swagger + Postman documentation.
+      </li>
+      <li>
+        <strong>Authentication — Implementing secure user login with JWT:</strong>
+        Implemented stateless authentication using <code>jsonwebtoken</code> Bearer tokens alongside salted <code>bcryptjs</code> password hashes (with <code>select: false</code> on password fields), route-protection middleware (<code>protect</code>), and role-based authorization (<code>requireAdmin</code>).
+      </li>
+      <li>
+        <strong>Database Operations — CRUD operations with MongoDB:</strong>
+        Built Mongoose schemas with relationships (<code>ObjectId</code> refs between users, carts, orders, products, and payments), aggregation pipelines for admin analytics, idempotent database seeding, and atomic conditional stock decrements (<code>stockQuantity: { $gte: qty }</code>) with rollback protection to prevent overselling.
+      </li>
+      <li>
+        <strong>API Security — Protecting APIs from common vulnerabilities:</strong>
+        Hardened API endpoints with <code>helmet</code> HTTP headers, <code>cors</code> origin control, tiered <code>express-rate-limit</code> guards (<code>apiLimiter</code> and stricter <code>authLimiter</code>), <code>express-validator</code> payload validation (including 6-digit Indian PIN &amp; mobile regex), and recursive object sanitization stripping <code>$</code> and dot-keys to block NoSQL operator injection.
+      </li>
+    </ol>
+
+    <!-- ================================================================ -->
+    <!-- VERIFICATION & TEST RESULTS                                      -->
+    <!-- ================================================================ -->
+    <h2>Testing &amp; Verification Summary</h2>
+    <div class="callout callout--success">
+      <p><strong>Automated Backend &amp; Frontend Verification:</strong></p>
+      <ul>
+        <li><strong>Backend API Integration Suite (<code>backend/</code> &rarr; <code>npm test</code>):</strong> Jest + Supertest + <code>mongodb-memory-server</code> — <strong>6 of 6 test suites passed, 13 of 13 tests passed</strong> (covering Auth, Products CRUD &amp; filtering, Cart math &amp; promos, Orders atomic checkout &amp; oversell guard, Payment simulation, and Admin RBAC).</li>
+        <li><strong>Frontend Storefront Unit Suite (<code>frontend/</code> &rarr; <code>npm test</code>):</strong> Node test runner — <strong>6 of 6 suites passed, 24 of 24 tests passed</strong>.</li>
+        <li><strong>Database Seeding (<code>npm run seed</code>):</strong> Verified idempotent seeding against MongoDB Atlas (17 products, Admin account <code>admin@vastraa.in</code>, Demo Customer <code>ananya.sharma@example.com</code>, and sample order <code>VAS-2026-8841</code>).</li>
+      </ul>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- HOW TO RUN THIS PROJECT                                          -->
+    <!-- ================================================================ -->
+    <h2>How to Run This Project</h2>
+    <ol>
+      <li>
+        <strong>Clone / download the repository</strong> and open the project root folder (<code>vastraa/</code>).
+      </li>
+      <li>
+        <strong>Run <code>npm install</code> to install dependencies</strong> inside the backend directory:
+        <pre><code>cd backend
+npm install</code></pre>
+      </li>
+      <li>
+        <strong>Create a <code>.env</code> file with your database connection string</strong> (you can copy <code>backend/.env.example</code> to <code>backend/.env</code>), then seed MongoDB Atlas:
+        <pre><code>PORT=5000
+NODE_ENV=development
+MONGODB_URI=mongodb+srv://&lt;username&gt;:&lt;password&gt;@cluster0.0vqeeps.mongodb.net/vastraa?retryWrites=true&amp;w=majority&amp;appName=Cluster0
+JWT_SECRET=your_long_random_secret_key
+JWT_EXPIRES_IN=7d
+CORS_ORIGIN=http://localhost:3000,http://127.0.0.1:3000</code></pre>
+        <pre><code>npm run seed</code></pre>
+      </li>
+      <li>
+        <strong>Run <code>npm run dev</code> to start the server</strong> (and optionally start the storefront dev server in a second terminal):
+        <pre><code># Terminal 1 — Backend API (http://localhost:5000)
+cd backend
+npm run dev
+
+# Terminal 2 — Frontend Storefront + /api Proxy (http://localhost:3000)
+cd frontend
+npm run dev</code></pre>
+      </li>
+      <li>
+        <strong>Use Postman, Swagger UI, or <code>curl</code> to test the API endpoints:</strong>
+        <ul>
+          <li>Interactive Swagger UI: <code>http://localhost:5000/api-docs</code></li>
+          <li>Postman Collection: import <code>backend/docs/vastraa-postman-collection.json</code></li>
+          <li>Quick <code>curl</code> verification:</li>
+        </ul>
+        <pre><code>curl http://localhost:5000/api/health
+curl "http://localhost:5000/api/products?category=women&amp;limit=5"</code></pre>
+      </li>
+    </ol>
+
+    <div class="callout">
+      <strong>Demo Credentials (Seeded):</strong><br>
+      Customer: <code>ananya.sharma@example.com</code> / <code>VastraaPatron@2026</code> &bull;
+      Admin: <code>admin@vastraa.in</code> / <code>VastraaAdmin@2026</code>
+    </div>
+  </main>
+
+</body>
+</html>
